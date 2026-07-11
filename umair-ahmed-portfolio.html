@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umair Ahmed — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a12;
+    --bg-panel:#12121c;
+    --bg-panel-2:#181826;
+    --border:#26263a;
+    --text:#f2f1f7;
+    --muted:#8d8ca6;
+    --pink:#ff5d8f;
+    --violet:#8b5cf6;
+    --teal:#22d3aa;
+    --amber:#ffb454;
+    --grad: linear-gradient(120deg, var(--pink) 0%, var(--violet) 100%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* dot-grid canvas background, n8n-style */
+  .canvas-bg{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background-image: radial-gradient(circle, rgba(139,92,246,0.18) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -14px -14px;
+  }
+  .canvas-glow{
+    position:fixed;
+    top:-200px; left:50%; transform:translateX(-50%);
+    width:900px; height:900px;
+    background: radial-gradient(circle, rgba(255,93,143,0.12) 0%, rgba(139,92,246,0.08) 40%, transparent 70%);
+    z-index:-1;
+    pointer-events:none;
+  }
+
+  /* nav */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(10px);
+    background: rgba(10,10,18,0.7);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .logo{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:600;
+    font-size:15px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);animation:pulse 2s infinite;}
+  .nav-links{display:flex; gap:32px; font-size:14px; color:var(--muted);}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    font-size:13px; padding:9px 18px; border-radius:8px;
+    background:var(--grad); color:#0a0a12; font-weight:600;
+  }
+  .nav-toggle{display:none; background:none; border:none; color:var(--text); font-size:22px; cursor:pointer;}
+
+  @media (max-width:720px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+  }
+
+  /* hero */
+  .hero{
+    padding:120px 0 100px;
+    text-align:center;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; letter-spacing:0.08em;
+    color:var(--teal);
+    background:rgba(34,211,170,0.08);
+    border:1px solid rgba(34,211,170,0.25);
+    padding:6px 14px; border-radius:20px;
+    margin-bottom:28px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite;}
+  .hero h1{
+    font-size:clamp(40px,7vw,68px);
+    font-weight:700;
+    margin-bottom:18px;
+  }
+  .hero h1 span{
+    background:var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.sub{
+    max-width:620px; margin:0 auto 40px;
+    color:var(--muted);
+    font-size:18px;
+  }
+  .hero-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    padding:13px 26px; border-radius:9px;
+    font-weight:600; font-size:14.5px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--grad); color:#0a0a12;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(255,93,143,0.25);}
+  .btn-ghost{border:1px solid var(--border); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--violet); transform:translateY(-2px);}
+
+  section{padding:90px 0;}
+  .section-head{margin-bottom:48px;}
+  .section-head .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; color:var(--pink); letter-spacing:0.08em;
+    display:block; margin-bottom:10px;
+  }
+  .section-head h2{font-size:clamp(28px,4vw,38px); font-weight:600;}
+  .section-head p{color:var(--muted); margin-top:10px; max-width:560px;}
+
+  /* about */
+  .about-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:start;
+  }
+  .about-grid p{color:var(--muted); font-size:16px; margin-bottom:16px;}
+  .about-card{
+    background:var(--bg-panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:24px;
+  }
+  .about-card .row{
+    display:flex; justify-content:space-between;
+    padding:11px 0; border-bottom:1px solid var(--border);
+    font-size:14px;
+  }
+  .about-card .row:last-child{border-bottom:none;}
+  .about-card .row span:first-child{color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:12.5px;}
+  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* journey / workflow timeline */
+  .flow{
+    position:relative;
+    padding-left:34px;
+  }
+  .flow::before{
+    content:"";
+    position:absolute; left:9px; top:6px; bottom:6px; width:2px;
+    background:repeating-linear-gradient(to bottom, var(--violet) 0, var(--violet) 6px, transparent 6px, transparent 12px);
+    animation:flow-down 1.2s linear infinite;
+  }
+  @keyframes flow-down{ to{ background-position-y:24px; } }
+  .node{
+    position:relative;
+    margin-bottom:36px;
+    opacity:0; transform:translateY(16px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .node.visible{opacity:1; transform:translateY(0);}
+  .node::before{
+    content:"";
+    position:absolute; left:-34px; top:4px;
+    width:20px; height:20px; border-radius:50%;
+    background:var(--bg-panel-2);
+    border:2px solid var(--violet);
+    z-index:2;
+  }
+  .node.active::before{
+    border-color:var(--teal);
+    background:var(--teal);
+    box-shadow:0 0 0 4px rgba(34,211,170,0.18);
+    animation:pulse-ring 1.8s infinite;
+  }
+  @keyframes pulse-ring{
+    0%{box-shadow:0 0 0 0 rgba(34,211,170,0.35);}
+    70%{box-shadow:0 0 0 10px rgba(34,211,170,0);}
+    100%{box-shadow:0 0 0 0 rgba(34,211,170,0);}
+  }
+  .node-card{
+    background:var(--bg-panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px 22px;
+  }
+  .node-card .node-type{
+    font-family:'JetBrains Mono',monospace; font-size:11px;
+    color:var(--violet); letter-spacing:0.06em; margin-bottom:6px; display:block;
+  }
+  .node.active .node-card .node-type{color:var(--teal);}
+  .node-card h3{font-size:17px; font-weight:600; margin-bottom:4px;}
+  .node-card .meta{color:var(--muted); font-size:13.5px;}
+
+  /* skills */
+  .skill-groups{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  @media (max-width:720px){ .skill-groups{grid-template-columns:1fr;} }
+  .skill-card{
+    background:var(--bg-panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .skill-card .head{
+    padding:14px 20px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px; font-weight:600;
+    display:flex; align-items:center; gap:10px;
+  }
+  .skill-card .head .sw{width:10px;height:10px;border-radius:3px;}
+  .skill-card .tags{padding:16px 20px 20px; display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace; font-size:12.5px;
+    padding:6px 12px; border-radius:7px;
+    background:var(--bg-panel-2); border:1px solid var(--border); color:var(--text);
+  }
+  .sc-1 .head .sw{background:var(--pink);} .sc-1 .head{color:var(--pink);}
+  .sc-2 .head .sw{background:var(--violet);} .sc-2 .head{color:var(--violet);}
+  .sc-3 .head .sw{background:var(--teal);} .sc-3 .head{color:var(--teal);}
+  .sc-4 .head .sw{background:var(--amber);} .sc-4 .head{color:var(--amber);}
+
+  /* certifications */
+  .certs{display:flex; flex-direction:column; gap:12px;}
+  .cert-row{
+    display:flex; align-items:center; gap:16px;
+    background:var(--bg-panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px 20px;
+  }
+  .cert-check{
+    width:26px; height:26px; border-radius:50%;
+    background:rgba(34,211,170,0.12); border:1px solid var(--teal);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--teal); font-size:13px; flex-shrink:0;
+  }
+  .cert-row .info{flex:1; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;}
+  .cert-row h4{font-size:15px; font-weight:600;}
+  .cert-row .issuer{color:var(--muted); font-size:13.5px;}
+  .cert-row .date{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--muted); white-space:nowrap;}
+
+  /* extras: languages / interests */
+  .extras{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:800px){ .extras{grid-template-columns:1fr;} }
+  .extra-card h4{
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);
+    letter-spacing:0.06em; margin-bottom:12px;
+  }
+  .extra-card .tags{display:flex; flex-wrap:wrap; gap:8px;}
+
+  /* contact / footer trigger */
+  .trigger{
+    background:var(--bg-panel);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:56px 40px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .trigger::before{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 50% 0%, rgba(255,93,143,0.12), transparent 60%);
+  }
+  .trigger h2{font-size:clamp(26px,4vw,34px); margin-bottom:12px; position:relative;}
+  .trigger p{color:var(--muted); margin-bottom:32px; position:relative;}
+  .contact-grid{
+    display:flex; justify-content:center; gap:28px; flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace; font-size:13.5px; color:var(--muted);
+    margin-top:36px; position:relative;
+  }
+  .contact-grid a:hover{color:var(--text);}
+
+  footer{
+    text-align:center; padding:36px 0 50px;
+    color:var(--muted); font-size:13px;
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  @keyframes pulse{
+    0%,100%{opacity:1;} 50%{opacity:0.35;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="canvas-bg"></div>
+<div class="canvas-glow"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>umair<span class="mono" style="color:var(--muted)">.dev</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#journey">Journey</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> AVAILABLE FOR HIRE · GHOTKI, PAKISTAN</div>
+    <h1>Umair Ahmed<br><span>connects the pieces.</span></h1>
+    <p class="sub">Computer Science postgraduate and Google-certified project manager, wiring together code, process, and people into things that actually ship.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:umairahmedmuslimkhuhawar@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="#journey">See my journey ↓</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">// 01 — about</span>
+      <h2>Motivated. Certified. Ready to build.</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a detail-oriented Computer Science student with strong technical, project management, and problem-solving skills. I hold a Google Project Management Professional Certificate and have hands-on experience across web development, programming, and everyday digital tools.</p>
+        <p>I'm looking for an entry-level role in IT, project management, or software development — somewhere I can learn fast, contribute early, and grow into bigger ownership.</p>
+      </div>
+      <div class="about-card">
+        <div class="row"><span>NAME</span><span>Umair Ahmed</span></div>
+        <div class="row"><span>DOB</span><span>22 Dec 2000</span></div>
+        <div class="row"><span>NATIONALITY</span><span>Pakistani</span></div>
+        <div class="row"><span>LOCATION</span><span>Ghotki, Sindh, Pakistan</span></div>
+        <div class="row"><span>PHONE</span><span>+92 340 2777542</span></div>
+        <div class="row"><span>EMAIL</span><span style="font-size:12.5px">umairahmedmuslimkhuhawar@gmail.com</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">// 02 — journey</span>
+      <h2>My education, run as a workflow.</h2>
+      <p>Every node is a step completed. The last one is still running — waiting for the right trigger.</p>
+    </div>
+    <div class="flow">
+      <div class="node">
+        <div class="node-card">
+          <span class="node-type">NODE · START</span>
+          <h3>Intermediate &amp; Matric</h3>
+          <p class="meta">Al-Mehran Higher Secondary School, Ghotki — 2016 &amp; 2018</p>
+        </div>
+      </div>
+      <div class="node">
+        <div class="node-card">
+          <span class="node-type">NODE · ACTION</span>
+          <h3>Diploma in IT</h3>
+          <p class="meta">IT College Ghotki — 2018 – 2019</p>
+        </div>
+      </div>
+      <div class="node">
+        <div class="node-card">
+          <span class="node-type">NODE · ACTION</span>
+          <h3>Bachelor of Science</h3>
+          <p class="meta">Shah Abdul Latif University — 2018 – 2020</p>
+        </div>
+      </div>
+      <div class="node">
+        <div class="node-card">
+          <span class="node-type">NODE · ACTION</span>
+          <h3>DAE Mechanical Engineering</h3>
+          <p class="meta">Polytechnic College Ghotki — 2020 – 2022</p>
+        </div>
+      </div>
+      <div class="node">
+        <div class="node-card">
+          <span class="node-type">NODE · ACTION</span>
+          <h3>Master of Computer Science</h3>
+          <p class="meta">University of Sindh — 2023 – 2024</p>
+        </div>
+      </div>
+      <div class="node active">
+        <div class="node-card">
+          <span class="node-type">● TRIGGER · LISTENING</span>
+          <h3>Available for hire</h3>
+          <p class="meta">Waiting for the right opportunity to fire this workflow.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">// 03 — skills</span>
+      <h2>What I bring to the stack.</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-card sc-1">
+        <div class="head"><span class="sw"></span> PROGRAMMING</div>
+        <div class="tags">
+          <span class="chip">C</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">Python</span>
+        </div>
+      </div>
+      <div class="skill-card sc-2">
+        <div class="head"><span class="sw"></span> WEB DEVELOPMENT</div>
+        <div class="tags">
+          <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-card sc-3">
+        <div class="head"><span class="sw"></span> TOOLS</div>
+        <div class="tags">
+          <span class="chip">MS Office</span><span class="chip">WPS Office</span>
+        </div>
+      </div>
+      <div class="skill-card sc-4">
+        <div class="head"><span class="sw"></span> OTHER</div>
+        <div class="tags">
+          <span class="chip">SEO</span><span class="chip">Graphics Design</span><span class="chip">Video Editing</span><span class="chip">Project Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">// 04 — certifications</span>
+      <h2>Completed runs.</h2>
+      <p>Every certification below is a workflow I finished, end to end.</p>
+    </div>
+    <div class="certs">
+      <div class="cert-row">
+        <div class="cert-check">✓</div>
+        <div class="info"><h4>Google Project Management Professional Certificate<div class="issuer">Google</div></h4><span class="date">JAN 2025</span></div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-check">✓</div>
+        <div class="info"><h4>Cybersecurity Essentials<div class="issuer">Cisco</div></h4><span class="date">2023</span></div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-check">✓</div>
+        <div class="info"><h4>Fundamentals of Digital Marketing<div class="issuer">Google</div></h4><span class="date">2023</span></div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-check">✓</div>
+        <div class="info"><h4>Freelancing &amp; SEO<div class="issuer">DigiSkills</div></h4><span class="date">2022</span></div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-check">✓</div>
+        <div class="info"><h4>WordPress &amp; QuickBooks<div class="issuer">DigiSkills</div></h4><span class="date">2022</span></div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-check">✓</div>
+        <div class="info"><h4>Affiliate Marketing<div class="issuer">DigiSkills</div></h4><span class="date">2023</span></div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-check">✓</div>
+        <div class="info"><h4>Communication &amp; Soft Skills<div class="issuer">DigiSkills</div></h4><span class="date">2023</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">// 05 — beyond work</span>
+      <h2>Languages &amp; interests.</h2>
+    </div>
+    <div class="extras">
+      <div class="extra-card">
+        <h4>LANGUAGES</h4>
+        <div class="tags">
+          <span class="chip">English</span><span class="chip">Urdu</span><span class="chip">Sindhi</span><span class="chip">Saraiki</span>
+        </div>
+      </div>
+      <div class="extra-card">
+        <h4>INTERESTS</h4>
+        <div class="tags">
+          <span class="chip">Project Management</span><span class="chip">Software Dev</span><span class="chip">Cybersecurity</span><span class="chip">Tech Trends</span>
+        </div>
+      </div>
+      <div class="extra-card">
+        <h4>HOBBIES</h4>
+        <div class="tags">
+          <span class="chip">Tech content</span><span class="chip">Reading news</span><span class="chip">Cricket</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="trigger">
+      <h2>Ready to start a new workflow?</h2>
+      <p>Reach out — I reply fast and I'm ready to move quickly.</p>
+      <a class="btn btn-primary" href="mailto:umairahmedmuslimkhuhawar@gmail.com">Send me an email</a>
+      <div class="contact-grid">
+        <a href="mailto:umairahmedmuslimkhuhawar@gmail.com">umairahmedmuslimkhuhawar@gmail.com</a>
+        <a href="tel:+923402777542">+92 340 2777542</a>
+        <span>Village Rais Gul Muhammad Khuhawar, Taluka &amp; District Ghotki, Pakistan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  built by umair · {{YEAR}}
+</footer>
+
+<script>
+  document.querySelector('footer').innerHTML = "built by umair · " + new Date().getFullYear();
+
+  const nodes = document.querySelectorAll('.node');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.2});
+  nodes.forEach(n=>io.observe(n));
+</script>
+
+</body>
+</html>
